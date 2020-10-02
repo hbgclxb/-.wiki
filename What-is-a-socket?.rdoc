@@ -1,0 +1,21 @@
+socket套接字，网络编程重要的组成部分，是应用程序和web服务（nginx or apache）的中间桥梁。
+
+地址定义：
+    方式一：sockaddr_in结构体；
+    方式二: sockaddr结构体；
+地址转换：
+    地址转化函数inet_addr（）；
+    端口转换函数htons（）；
+sockaddr_in结构用于设置IP和端口号：
+struct sockaddr_in{
+    short sin_family;//地址族，对应IP协议中的AF_INET
+    u_short sin_port;//16位端口号，使用网络字节顺序
+    struct in_addr sin_addr;//32为IP地址，使用网络字节顺序
+    char sin_zero[8];//保留不用
+}
+
+sockaddr结构用于绑定IP和端口，sockaddr结构为通用套接字地址结构，兼容多个不同协议族的地址
+struct sockaddr{
+    u_short sa_family; //协议地址族
+    char sa_data[14];//协议地址
+}
